@@ -10,7 +10,7 @@ Requires Python 3.12 or newer. Install the pinned project dependencies and devel
 python -m pip install -e ".[dev]"
 ```
 
-Run the full pipeline in its established order, or select an individual stage:
+Run the full pipeline in its established order, or select one stage:
 
 ```powershell
 python -m cardekho run all
@@ -21,7 +21,9 @@ python -m cardekho run plots
 python -m cardekho run report
 ```
 
-Check the code and tests with `ruff check .` and `pytest`. Generated split files, statistics, charts, reports, and fitted models are written to `outputs/`. The source dataset, `cardekho_imputated.csv`, remains in the repository root.
+The stages are `data`, `insights`, `model`, `plots`, and `report`. The `plots` stage also creates model diagnostics. The full pipeline runs these stages in that order.
+
+Run local checks with `ruff check .` and `pytest`. CI runs Ruff and excludes the optional full-model test marker; run `python -m cardekho run all` to reproduce the complete analysis. Generated split files, statistics, charts, reports, and fitted models are written to `outputs/`. The source dataset, `cardekho_imputated.csv`, remains in the repository root.
 
 ## Study and results
 
@@ -47,19 +49,19 @@ predicted_prices = model.predict(listings)
 
 ```text
 .
-??? .agents/
-?   ??? ml-orchestrator.agent.md
-?   ??? skills/
-??? .github/workflows/ci.yml
-??? cardekho/
-??? docs/
-??? knowledge/README.md
-??? outputs/
-??? tests/
-??? cardekho_imputated.csv
-??? run_log.md
-??? DATA.md
-??? AGENTS.md
-??? pyproject.toml
-??? requirements.txt
+├── .agents/
+│   ├── ml-orchestrator.agent.md
+│   └── skills/
+├── .github/workflows/ci.yml
+├── cardekho/                  # Pipeline stages and reusable feature code
+├── docs/                      # Agent run guidance
+├── knowledge/                 # Project knowledge notes
+├── outputs/                   # Generated analysis artifacts
+├── tests/
+├── cardekho_imputated.csv     # Input dataset
+├── DATA.md                    # Dataset notes
+├── run_log.md                 # Study design and recorded findings
+├── pyproject.toml             # Project metadata and pinned dependencies
+├── requirements.txt           # Runtime dependency pins
+└── render_report.py           # Standalone report rendering helper
 ```
