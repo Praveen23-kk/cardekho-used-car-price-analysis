@@ -6,7 +6,6 @@ import pandas as pd
 
 from analysis_data import ROOT, SEED, TARGET, load_study
 
-
 AGE_BANDS = ["0–3", "4–6", "7–9", "10–12", "13+"]
 USAGE_BANDS = ["<5,000", "5,000–<10,000", "10,000–<15,000", "15,000+"]
 SPECS = ["car_name", "vehicle_age", "engine", "fuel_type", "transmission_type", "max_power"]

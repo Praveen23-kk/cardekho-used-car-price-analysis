@@ -20,7 +20,6 @@ from xgboost import XGBRegressor
 
 from analysis_data import ROOT, SEED, TARGET, load_study, training_folds
 
-
 AGE = ["vehicle_age"]
 USAGE = ["vehicle_age", "km_per_year"]
 NUMERIC = ["vehicle_age", "km_per_year", "km_driven", "mileage", "engine", "max_power", "seats"]

@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 
-
 ROOT = Path(__file__).resolve().parent
 TARGET = "selling_price"
 SEED = 42
