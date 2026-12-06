@@ -1,0 +1,30 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Test, lint, and build outputs
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Trained models can be regenerated with analysis_model.py
+/cardekho_model.joblib
+/cardekho_age_usage_model.joblib
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
