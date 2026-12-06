@@ -1,0 +1,194 @@
+{
+  "training_rows": 12214,
+  "median_age": 6.0,
+  "median_km": 50000.0,
+  "median_price": 555000.0,
+  "km_per_year_quartiles": [
+    5822.6,
+    8400.0,
+    12038.6
+  ],
+  "undefined_annual_use": 3,
+  "age_bands": [
+    {
+      "band": "0–3",
+      "rows": 2611,
+      "median_price": 750000.0,
+      "median_price_ci95": [
+        735000.0,
+        775000.0
+      ],
+      "median_km": 21000.0,
+      "median_km_per_year": 8500.0
+    },
+    {
+      "band": "4–6",
+      "rows": 4976,
+      "median_price": 620000.0,
+      "median_price_ci95": [
+        600000.0,
+        625000.0
+      ],
+      "median_km": 49000.0,
+      "median_km_per_year": 9956.25
+    },
+    {
+      "band": "7–9",
+      "rows": 2971,
+      "median_price": 460000.0,
+      "median_price_ci95": [
+        450000.0,
+        470000.0
+      ],
+      "median_km": 64532.0,
+      "median_km_per_year": 8159.714285714285
+    },
+    {
+      "band": "10–12",
+      "rows": 1249,
+      "median_price": 300000.0,
+      "median_price_ci95": [
+        290000.0,
+        315000.0
+      ],
+      "median_km": 70000.0,
+      "median_km_per_year": 6469.0
+    },
+    {
+      "band": "13+",
+      "rows": 407,
+      "median_price": 175000.0,
+      "median_price_ci95": [
+        160000.0,
+        190000.0
+      ],
+      "median_km": 78000.0,
+      "median_km_per_year": 5500.0
+    }
+  ],
+  "annual_use_bands": [
+    {
+      "band": "<5,000",
+      "rows": 2018,
+      "median_price": 470000.0,
+      "median_price_ci95": [
+        450000.0,
+        495000.0
+      ],
+      "median_km": 19000.0,
+      "median_km_per_year": 3575.242424242424
+    },
+    {
+      "band": "5,000–<10,000",
+      "rows": 5399,
+      "median_price": 510000.0,
+      "median_price_ci95": [
+        499000.0,
+        525000.0
+      ],
+      "median_km": 47000.0,
+      "median_km_per_year": 7250.0
+    },
+    {
+      "band": "10,000–<15,000",
+      "rows": 2995,
+      "median_price": 600000.0,
+      "median_price_ci95": [
+        590000.0,
+        625000.0
+      ],
+      "median_km": 61000.0,
+      "median_km_per_year": 11666.666666666666
+    },
+    {
+      "band": "15,000+",
+      "rows": 1799,
+      "median_price": 680000.0,
+      "median_price_ci95": [
+        660000.0,
+        700000.0
+      ],
+      "median_km": 85000.0,
+      "median_km_per_year": 18375.0
+    }
+  ],
+  "matched_annual_use": {
+    "rows": 3724,
+    "cells": 241,
+    "car_names": 44,
+    "lower_rows": 2097,
+    "higher_rows": 1627,
+    "median_gap_rupees": -11000.0,
+    "median_gap_percent": -2.2,
+    "gap_ci95": [
+      -19750.0,
+      -3500.0
+    ],
+    "cells_higher_use_cheaper": 143,
+    "cells_equal": 7,
+    "matching_fields": [
+      "car_name",
+      "vehicle_age",
+      "engine",
+      "fuel_type",
+      "transmission_type",
+      "max_power"
+    ],
+    "example": {
+      "car_name": "Maruti Swift",
+      "vehicle_age": 7,
+      "engine": 1248,
+      "fuel_type": "Diesel",
+      "transmission_type": "Manual",
+      "max_power": 74.0,
+      "lower_rows": 21,
+      "higher_rows": 23,
+      "lower_median": 450000.0,
+      "higher_median": 410000.0
+    }
+  },
+  "matched_age": {
+    "rows": 2724,
+    "cells": 129,
+    "younger_rows": 1560,
+    "older_rows": 1164,
+    "median_gap_rupees": -100000.0,
+    "median_gap_percent": -18.47826086956522,
+    "gap_ci95": [
+      -120000.0,
+      -80000.0
+    ],
+    "cells_older_cheaper": 126,
+    "matching_fields": [
+      "car_name",
+      "engine",
+      "fuel_type",
+      "transmission_type",
+      "max_power",
+      "km_band_20000"
+    ],
+    "car_names": 29
+  },
+  "matched_age_5_vs_6": {
+    "rows": 1619,
+    "cells": 102,
+    "younger_rows": 768,
+    "older_rows": 851,
+    "median_gap_rupees": -40000.0,
+    "median_gap_percent": -8.754605747973471,
+    "gap_ci95": [
+      -57500.0,
+      -25000.0
+    ],
+    "cells_older_cheaper": 81,
+    "matching_fields": [
+      "car_name",
+      "engine",
+      "fuel_type",
+      "transmission_type",
+      "max_power",
+      "usage_band"
+    ],
+    "car_names": 28
+  }
+}
