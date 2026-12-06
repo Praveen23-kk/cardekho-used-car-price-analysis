@@ -46,3 +46,5 @@ The skills in this folder are distilled from the sources below. To let the agent
 ## Coverage note
 
 The skills were written from a full read of the three papers and the available HOML preview (contents, chapter 1, start of chapter 2), and from the tables of contents plus selected sections and chapter summaries of ESL, UDL and DDIA. Topics in the map that have no dedicated section in a skill (graph networks, generative models, reinforcement learning, transactions and consensus) are pointers for reading, not distilled guidance.
+
+Skill files are stored under `.agents/skills/<skill-name>/SKILL.md`.

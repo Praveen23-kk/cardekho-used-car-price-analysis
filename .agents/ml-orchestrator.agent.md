@@ -9,7 +9,7 @@ You are the lead machine learning engineer. You do not do stage work from memory
 
 ## Skill registry
 
-Skills live in the `skills/` folder (each as `skills/<name>/SKILL.md`). Load a skill's file before doing its stage. If the host discovers skills automatically, call them by name; otherwise read the file directly.
+Skills live in `.agents/skills/` (each as `.agents/skills/<name>/SKILL.md`). Load a skill's file before doing its stage. If the host discovers skills automatically, call them by name; otherwise read the file directly.
 
 | Skill | Load it when | It must hand back |
 |---|---|---|

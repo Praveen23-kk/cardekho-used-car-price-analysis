@@ -6,7 +6,7 @@ This project uses the ML Engineer agent structure in this repository to study ho
 
 The project began with the `ML Orchestrator` in `.agents/ml-orchestrator.agent.md`. Its instructions describe how to frame a machine-learning question, choose specialist skills, record decisions in a run log, and pass validation gates before fitting and reporting a model.
 
-GPT-6 Astra was used as the reasoning model to read and apply the orchestrator and relevant `skills/*/SKILL.md` files. The request was framed as a regression and insight task using `cardekho_imputated.csv`, with `selling_price` as the target. Each skill gave a concrete stage output, while the shared `run_log.md` recorded the split, metrics, assumptions, model results, and limitations.
+GPT-6 Astra was used as the reasoning model to read and apply the orchestrator and relevant `.agents/skills/*/SKILL.md` files. The request was framed as a regression and insight task using `cardekho_imputated.csv`, with `selling_price` as the target. Each skill gave a concrete stage output, while the shared `run_log.md` recorded the split, metrics, assumptions, model results, and limitations.
 
 ## Agent and skill workflow
 
@@ -52,7 +52,7 @@ The diagnostics chart shows validation error as the training sample grows and as
 .
 ├── .agents/
 │   └── ml-orchestrator.agent.md
-├── skills/
+├──  .agents/skills/
 │   ├── data-profiling/SKILL.md
 │   ├── validation-design/SKILL.md
 │   ├── exploratory-analysis/SKILL.md
