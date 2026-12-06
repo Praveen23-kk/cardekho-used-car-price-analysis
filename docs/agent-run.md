@@ -11,4 +11,4 @@ This records the gates described in the existing study run log. It does not infe
 | Test | Single locked-model pass over 3,030 test rows: MAE ₹97,011; group-bootstrap 95% interval ₹90,004–₹104,491; median absolute error ₹53,276; RMSE ₹211,735; R² 0.937. |
 | Evidence | Age and usage findings recorded in `outputs/insights_stats.json`; benchmark and held-out results in `outputs/model_stats.json`; report and charts in `outputs/`. |
 
-From now on, commit each stage separately. This is a forward-looking workflow note, not a claim about earlier commits.
+From now on, commit each stage separately with a clear, descriptive commit message. This is a forward-looking workflow note, not a claim about earlier commits.
