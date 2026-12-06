@@ -2,7 +2,7 @@
 
 The median recorded price was **₹7.50 lakh for cars aged 0–3 years** and **₹3.00 lakh for cars aged 10–12 years**, a 60% gap. Annual kilometres had a smaller association among comparable cars. Moving from the 5,000–<10,000 to the 10,000–<15,000 km/year band corresponded to a typical difference of **₹11,000 less** across matched groups.
 
-For an individual price estimate, the selected **XGBoost model** used the full listing and missed by **₹97,011 on average** across 3,030 held-out cars. The simpler age-and-use model averaged a ₹3.64 lakh error in development cross-validation.
+For an individual price estimate, the selected **XGBoost model** used the full listing and missed by **₹97,011 on average**, or **12.5% of the recorded price**, across 3,030 held-out cars. The simpler age-and-use model averaged a ₹3.64 lakh error in development cross-validation.
 
 ## How prices vary with vehicle age
 
@@ -65,14 +65,16 @@ We evaluated each candidate on the same five development folds. Each fold held o
 
 **With a full listing**, use **XGBoost with depth 5**. Depth 7 had the lowest mean error, but the shallower model came within ₹1,013 of it and met the ₹1,00,460 selection cutoff. Its validation error was about 73% lower than the two-input ridge model. It uses brand, model, age, odometer, annual use, fuel, transmission, fuel economy, engine size, power, seats and seller type.
 
-**Final test.** On 3,030 held-out listings the selected model averaged **₹97,011 absolute error**. A 95% interval for that average was ₹90,004–₹1,04,491 from 2,000 resamples of held-out groups. Half the predictions came within **₹53,276** of the recorded price. Larger misses raised the root mean squared error to ₹2.12 lakh. Test R² was 0.937.
+**Price scale check.** The candidate models above fit log price and convert predictions back to rupees before scoring. A matched five-fold comparison of depth-5 XGBoost found **₹98,584 MAE and 12.65% mean absolute percentage error** for log price, versus **₹1,01,347 and 13.49%** when fitting raw rupees. For cars above ₹20 lakh, the development MAEs were **₹6,14,351 with log price** and **₹6,14,091 with raw rupees**. The log transform helped overall error but did not reduce the expensive-car error in this comparison. All percentage errors divide each absolute miss by that car's recorded price before averaging.
 
-| Recorded test price | Listings | Mean absolute error |
-| --- | ---: | ---: |
-| Up to ₹5 lakh | 1,273 | ₹46,757 |
-| Above ₹5 lakh to ₹10 lakh | 1,228 | ₹70,644 |
-| Above ₹10 lakh to ₹20 lakh | 358 | ₹1,71,636 |
-| Above ₹20 lakh | 171 | ₹5,04,245 |
+**Final test.** On 3,030 held-out listings the selected log-price model averaged **₹97,011 absolute error** and **12.5% mean absolute percentage error**. A 95% interval for the rupee average was ₹90,004–₹1,04,491 from 2,000 resamples of held-out groups. Half the predictions came within **₹53,276** of the recorded price. Larger misses raised the root mean squared error to ₹2.12 lakh. Test R² was 0.937.
+
+| Recorded test price | Listings | Mean absolute error | Mean absolute percentage error |
+| --- | ---: | ---: | ---: |
+| Up to ₹5 lakh | 1,273 | ₹46,757 | 14.6% |
+| Above ₹5 lakh to ₹10 lakh | 1,228 | ₹70,644 | 10.2% |
+| Above ₹10 lakh to ₹20 lakh | 358 | ₹1,71,636 | 12.5% |
+| Above ₹20 lakh | 171 | ₹5,04,245 | 14.1% |
 
 For the highest-priced group, the model also underpredicted by ₹1.60 lakh on average. An expensive vehicle warrants a closer comparison with similar listings.
 
@@ -80,7 +82,7 @@ For the highest-priced group, the model also underpredicted by ₹1.60 lakh on a
 
 ## Data and scope
 
-The source was `cardekho_imputated.csv`, with 15,411 records and 14 columns including an export index. We removed 167 exact duplicate records after ignoring that index. The remaining **15,244 listings** included 32 brands and 121 car names. In the 12,214 development listings, the median car was six years old, the median odometer was 50,000 km and the median selling price was ₹5.55 lakh.
+The source was `cardekho_imputated.csv`, matching the [CarDekho Used Car Dataset on Kaggle](https://www.kaggle.com/datasets/manishkr1754/cardekho-used-car-data), with 15,411 records and 14 columns including an export index. We removed 167 exact duplicate records after ignoring that index. The remaining **15,244 listings** included 32 brands and 121 car names. In the 12,214 development listings, the median car was six years old, the median odometer was 50,000 km and the median selling price was ₹5.55 lakh.
 
 **What the records establish.** The target is the value in `selling_price`. We interpret the currency as Indian rupees. The file has no listing date, location, vehicle identifier, transaction confirmation or upstream imputation history. It cannot establish present-day prices or how much a buyer ultimately paid. Reported uncertainty describes variation within this dataset.
 

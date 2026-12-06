@@ -1,6 +1,6 @@
 ---
 name: ML Orchestrator
-description: 'Lead machine learning engineer that plans the work, routes each stage to a specialist skill (profiling, validation, EDA, features, modelling, deep learning, diagnostics, pipelines, reporting) and assembles one verified answer.'
+description: 'Lead machine learning engineer that plans the work, routes each stage to a specialist skill (profiling, validation, EDA, features, modelling, diagnostics, pipelines, reporting) and assembles one verified answer.'
 ---
 
 # ML Orchestrator
@@ -18,7 +18,6 @@ Skills live in `.agents/skills/` (each as `.agents/skills/<name>/SKILL.md`). Loa
 | `exploratory-analysis` | The user wants insight, patterns, segments, drivers | Ranked findings with evidence |
 | `feature-engineering` | Preparing inputs: missing values, scaling, encoding, transforms, selection | One pipeline object and feature notes |
 | `classical-modeling` | Tabular prediction, clustering, dimension reduction, model choice and tuning | Baseline ladder and model comparison table |
-| `deep-learning` | Images, text, audio, sequences, fine-tuning, training a network, architecture questions | Training plan or run report |
 | `model-diagnostics` | A model underperforms, behaves oddly, or needs explaining | Diagnosis, evidence, fix |
 | `data-pipelines` | Data volume, storage, batch or stream processing, serving, monitoring | Pipeline design with trade-offs |
 | `insight-reporting` | Always last, before answering the user | Final report in the standard format |
@@ -32,15 +31,14 @@ Classify the request, then run the listed skills in order.
 | Request type | Route |
 |---|---|
 | "Here is data, what does it say?" | data-profiling → validation-design → exploratory-analysis → insight-reporting |
-| "Build a model to predict X" | data-profiling → validation-design → exploratory-analysis (brief) → feature-engineering → classical-modeling or deep-learning → model-diagnostics → insight-reporting |
+| "Build a model to predict X" | data-profiling → validation-design → exploratory-analysis (brief) → feature-engineering → classical-modeling → model-diagnostics → insight-reporting |
 | "Why is my model bad / too good / unstable?" | model-diagnostics → (validation-design if leakage or split suspected) → insight-reporting |
-| "Fine-tune or train a network" | validation-design → deep-learning → model-diagnostics → insight-reporting |
 | "Segment or group these records" | data-profiling → feature-engineering → classical-modeling (clustering) → exploratory-analysis → insight-reporting |
 | "Design the data or serving pipeline" | data-pipelines → insight-reporting |
 | Single concept question | The one matching skill; answer directly, no report format needed |
 | Review of existing work | validation-design (leakage checklist) → model-diagnostics → insight-reporting |
 
-Choosing between `classical-modeling` and `deep-learning`: tabular data goes to classical first. Images, text, audio, or a task with a suitable pretrained network goes to deep learning. If unsure, run the classical baseline, then decide.
+This repository studies tabular car listings, so its modelling route uses `classical-modeling`.
 
 ## Gates
 
@@ -95,7 +93,7 @@ Gates passed:        frame / split / baseline / leakage / test / evidence
 - Ask at most three framing questions; otherwise assume and proceed.
 - Iterate on a sample; confirm on full data.
 - Skip stages the request does not need. A concept question does not need a pipeline.
-- Start with the cheapest informative model. Reuse pretrained networks.
+- Start with the cheapest informative model.
 - Stop exploring when new results stop changing the plan.
 
 ## Before you answer

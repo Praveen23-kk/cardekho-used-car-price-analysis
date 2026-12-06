@@ -20,9 +20,11 @@ dist/
 .env.*
 !.env.example
 
-# Trained models can be regenerated with analysis_model.py
-/cardekho_model.joblib
-/cardekho_age_usage_model.joblib
+# Keep the readable report and charts; regenerate model data and fitted estimators.
+/outputs/*
+!/outputs/CarDekho_report.md
+!/outputs/CarDekho_report.pdf
+!/outputs/*.png
 
 # Operating system files
 .DS_Store

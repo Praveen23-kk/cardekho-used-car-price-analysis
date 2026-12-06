@@ -6,8 +6,8 @@
 - Source rows: 15,411
 - Columns: 14 including the export index; 13 study fields after treating the first column as the index.
 - SHA-256: `72481e7f9dbe00166742504d68fa5be466a0f271271c536316e1bf1af96a38b0`
-- Source: TODO
-- License: TODO
+- Source: [CarDekho Used Car Dataset by Manish Kumar on Kaggle](https://www.kaggle.com/datasets/manishkr1754/cardekho-used-car-data). The row count and columns match this listing; the original download and any upstream imputation steps are not documented here.
+- Dataset license: Not independently verified. The repository's MIT license covers its code and original documentation, not rights in this third-party dataset.
 
 ## Columns
 
