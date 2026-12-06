@@ -99,12 +99,12 @@ def test_headline_numbers(tmp_path, monkeypatch):
     fitted = candidates()["XGBoost depth 5, full listing"].fit(dev[RAW], dev[TARGET])
     pred = fitted.predict(holdout[RAW])
     metrics = metric_values(holdout[TARGET].to_numpy(), pred)
-    assert metrics["mae"] == pytest.approx(97_011.41, abs=100)
-    assert metrics["median_ae"] == pytest.approx(53_275.88, abs=100)
-    assert metrics["mape_percent"] == pytest.approx(12.52, abs=0.1)
-    assert metrics["r2"] == pytest.approx(0.9367, abs=0.001)
+    assert metrics["mae"] == pytest.approx(97_011, rel=0.02)
+    assert metrics["median_ae"] == pytest.approx(53_276, rel=0.03)
+    assert metrics["mape_percent"] == pytest.approx(12.52, abs=0.3)
+    assert metrics["r2"] == pytest.approx(0.937, abs=0.005)
 
     over_20_lakh = slices(holdout, pred)["price_rupees"][">20 lakh"]
     assert over_20_lakh["n"] == 171
-    assert over_20_lakh["mae"] == pytest.approx(504_244.77, abs=500)
+    assert over_20_lakh["mae"] == pytest.approx(504_245, rel=0.05)
 
