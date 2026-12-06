@@ -27,6 +27,10 @@ Run local checks with `ruff check .` and `pytest`. CI runs Ruff and excludes the
 
 ## Study and results
 
+![Median selling price by vehicle age, with the middle 50% of prices shaded](outputs/cardekho_age_price.png)
+
+The chart uses development listings with at least 50 observations at each recorded vehicle age.
+
 The study uses `selling_price` as the target and preserves the original split, random seeds, candidate settings, and analysis calculations. The full model's serialized feature function is in `cardekho/features.py`, so a fitted pipeline can be loaded without first importing the analysis runner. Example:
 
 ```python
