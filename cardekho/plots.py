@@ -27,7 +27,7 @@ def main():
     ax.plot(ages, prices[0.5], color="#126760", lw=2.4, marker="o",
             markersize=4, label="Median price")
     ax.set_xlabel("Recorded vehicle age (years)", color="#31484d")
-    ax.set_ylabel("Selling price (â‚¹ lakh)", color="#31484d")
+    ax.set_ylabel("Selling price (₹ lakh)", color="#31484d")
     ax.set_xticks(ages)
     ax.set_ylim(bottom=0)
     ax.yaxis.set_major_locator(MultipleLocator(2))
@@ -57,7 +57,7 @@ def main():
                 f"{amount:+.0f}", ha="left" if right else "right", va="center")
     ax.invert_yaxis()
     ax.set_xlim(-60, 112)
-    ax.set_xlabel("Price gap for the higher-use band (â‚¹ thousands)")
+    ax.set_xlabel("Price gap for the higher-use band (₹ thousands)")
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="both", length=0, colors="#31484d")
     fig.savefig(OUTPUT_DIR / "cardekho_usage_price.png", dpi=180, facecolor="white")
