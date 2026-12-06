@@ -32,6 +32,20 @@ The dataset is tabular, so the orchestrator's classical-modelling route was used
 
 These are associations and predictions from the supplied dataset. The data has no dates, confirmed transaction prices, or vehicle identifiers, so it cannot establish current market prices or the depreciation of one specific car over time. Currency is assumed to be Indian rupees.
 
+## Charts
+
+The plot below compares the median recorded selling price at each vehicle age. The shaded region shows the middle half of prices for ages with at least 50 development listings.
+
+![Median used-car price by vehicle age, with the interquartile range](cardekho_age_price.png)
+
+Annual kilometres have a different relationship with price before and after comparing similar cars. The all-listing comparison reflects different mixes of age, model and specifications. Matched comparisons use similar vehicle groups.
+
+![Price difference between higher and lower annual-use groups before and after matching](cardekho_usage_price.png)
+
+The diagnostics chart shows validation error as the training sample grows and as additional boosting rounds are added. These diagnostics use development folds and did not influence the final held-out test score.
+
+![Development model error by training sample size and boosting rounds](cardekho_model_diagnostics.png)
+
 ## Project structure
 
 ```text
